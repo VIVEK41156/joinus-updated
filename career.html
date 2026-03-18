@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers | Join Our Team</title>
+    <meta name="description" content="Explore job openings across our Bangalore and Hyderabad offices. Apply directly through our smart assistant.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Third-Party Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/career.css?v=3">
+</head>
+<body class="cp-body">
+
+    <!-- ══════════════════════════════════════════
+         MOBILE HEADER (hamburger + logo)
+    ══════════════════════════════════════════ -->
+    <header class="cp-mobile-header">
+        <div class="cp-mobile-logo">
+            <span class="cp-logo-icon">◈</span>
+            <span class="cp-logo-text">CareerHub</span>
+        </div>
+        <button class="cp-hamburger" id="cpHamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="cp-sidebar-overlay" id="cpOverlay"></div>
+
+    <!-- ══════════════════════════════════════════
+         LAYOUT WRAPPER
+    ══════════════════════════════════════════ -->
+    <div class="cp-layout">
+
+        <!-- ── SIDEBAR ────────────────────────── -->
+        <aside class="cp-sidebar" id="cpSidebar" role="navigation" aria-label="Career Portal Navigation">
+
+            <!-- Logo -->
+            <div class="cp-sidebar-logo">
+                <span class="cp-logo-icon">◈</span>
+                <span class="cp-logo-text">CareerHub</span>
+            </div>
+
+            <nav class="cp-sidebar-nav">
+                <!-- Location Filters Group -->
+                <div class="cp-nav-group">
+                    <p class="cp-nav-label">Locations</p>
+                    <button class="cp-nav-item cp-nav-item--active" data-city="bangalore" id="navBangalore">
+                        <span class="cp-nav-icon">📍</span>
+                        <span>Bangalore</span>
+                        <span class="cp-nav-badge" id="badgeBangalore">0</span>
+                    </button>
+                    <button class="cp-nav-item" data-city="hyderabad" id="navHyderabad">
+                        <span class="cp-nav-icon">📍</span>
+                        <span>Hyderabad</span>
+                        <span class="cp-nav-badge" id="badgeHyderabad">0</span>
+                    </button>
+                </div>
+
+                <!-- HR Login Group -->
+                <div class="cp-nav-group">
+                    <p class="cp-nav-label">Admin</p>
+                    <button class="cp-nav-item cp-nav-item--hr" id="hrLoginBtn">
+                        <span class="cp-nav-icon">🔐</span>
+                        <span>HR Login</span>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Sidebar Footer: Chatbot CTA -->
+            <div class="cp-sidebar-footer">
+                <button class="cp-chatbot-btn" id="openChatbot" aria-label="Open application assistant">
+                    <div class="cp-chatbot-btn-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="cp-chatbot-btn-text">
+                        <span class="cp-chatbot-title">Apply Now</span>
+                        <span class="cp-chatbot-sub">AI Application Assistant</span>
+                    </div>
+                    <div class="cp-chatbot-pulse"></div>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ── MAIN CONTENT ────────────────────── -->
+        <main class="cp-main" id="cpMain">
+
+            <!-- Page Header -->
+            <div class="cp-page-header">
+                <div>
+                    <h1 class="cp-page-title" id="cityTitle">Bangalore Openings</h1>
+                    <p class="cp-page-subtitle">Find a role that fits your ambition and fuels your growth.</p>
+                </div>
+                <!-- Search/filter bar -->
+                <div class="cp-search-bar">
+                    <svg class="cp-search-icon" viewBox="0 0 24 24" fill="none">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                        <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <input type="text" class="cp-search-input" id="jobSearch" placeholder="Search by role or skill..." aria-label="Search jobs">
+                </div>
+            </div>
+
+
+
+            <!-- Job Cards Grid -->
+            <div class="cp-jobs-grid" id="jobsGrid">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Empty state (hidden by default) -->
+            <div class="cp-empty-state" id="emptyState" style="display:none">
+                <div class="cp-empty-icon">🔍</div>
+                <h3>No roles found</h3>
+                <p>Try a different search term or check another city.</p>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         FLOATING CHATBOT BUTTON (mobile/desktop)
+    ══════════════════════════════════════════ -->
+    <button class="cp-fab" id="cpFab" aria-label="Open application chatbot">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="cp-fab-pulse"></span>
+    </button>
+
+    <!-- ══════════════════════════════════════════
+         CHATBOT MODAL
+    ══════════════════════════════════════════ -->
+    <div class="cp-chatbot-modal" id="chatbotModal" role="dialog" aria-modal="true" aria-label="Application Assistant">
+        <div class="cp-chatbot-window">
+
+            <!-- Chat Header -->
+            <div class="cp-chat-header">
+                <div class="cp-chat-avatar">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="16" fill="#00B4D8" opacity="0.2"/>
+                        <path d="M10 16h.01M16 16h.01M22 16h.01M28 16C28 22.627 22.627 28 16 28a11.95 11.95 0 01-5.175-.949L4 28l1.7-4.536C4.623 21.05 4 18.605 4 16 4 9.373 9.373 4 16 4s12 5.373 12 12z" stroke="#00B4D8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="cp-chat-header-info">
+                    <h3>Aria — Apply Assistant</h3>
+                    <span class="cp-chat-status"><span class="cp-status-dot"></span>Online</span>
+                </div>
+                <button class="cp-chat-close" id="closeChatbot" aria-label="Close chat">✕</button>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="cp-chat-body" id="chatBody">
+                <!-- Messages injected by JS -->
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="cp-chat-input-area" id="chatInputArea">
+                <input type="text" class="cp-chat-input" id="chatInput" placeholder="Type your answer..." autocomplete="off" aria-label="Your response">
+                <button class="cp-chat-send" id="chatSend" aria-label="Send">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- File Upload Panel (conditionally shown) -->
+            <div class="cp-file-panel" id="filePanel" style="display:none">
+                <div class="cp-file-drop-zone" id="fileDropZone">
+                    <div class="cp-file-drop-icon">📎</div>
+                    <p class="cp-file-drop-title">Drop your resume here</p>
+                    <p class="cp-file-drop-sub">PDF, DOC, DOCX — max 5 MB</p>
+                    <label class="cp-file-browse-btn" for="resumeInput">Browse Files</label>
+                    <input type="file" id="resumeInput" accept=".pdf,.doc,.docx" style="display:none" aria-label="Upload resume">
+                </div>
+                <p class="cp-file-error" id="fileError" style="display:none"></p>
+                <div class="cp-file-preview" id="filePreview" style="display:none">
+                    <span class="cp-file-icon">📄</span>
+                    <span class="cp-file-name" id="fileName"></span>
+                    <button class="cp-file-remove" id="fileRemove" aria-label="Remove file">✕</button>
+                </div>
+                <button class="cp-file-submit-btn" id="fileSubmitBtn" style="display:none">Upload & Continue ➜</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         HR LOGIN MODAL
+    ══════════════════════════════════════════ -->
+    <div class="cp-hr-modal" id="hrModal" role="dialog" aria-modal="true" aria-label="HR Login">
+        <div class="cp-hr-window">
+            <button class="cp-hr-close" id="hrClose" aria-label="Close">✕</button>
+            <div class="cp-hr-icon">🔐</div>
+            <h2 class="cp-hr-title">HR Portal Login</h2>
+            <p class="cp-hr-sub">Restricted access — authorized HR personnel only.</p>
+            <form class="cp-hr-form" id="hrForm" novalidate>
+                <div class="cp-form-group">
+                    <label class="cp-form-label" for="hrEmail">Email Address</label>
+                    <input type="email" id="hrEmail" class="cp-form-input" placeholder="hr@company.com" autocomplete="email" required>
+                    <span class="cp-form-err" id="hrEmailErr"></span>
+                </div>
+                <div class="cp-form-group">
+                    <label class="cp-form-label" for="hrPassword">Password</label>
+                    <div class="cp-pw-wrap">
+                        <input type="password" id="hrPassword" class="cp-form-input" placeholder="Enter your password" autocomplete="current-password" required minlength="8">
+                        <button type="button" class="cp-pw-toggle" id="pwToggle" aria-label="Toggle password visibility">👁</button>
+                    </div>
+                    <span class="cp-form-err" id="hrPwErr"></span>
+                </div>
+                <button type="submit" class="cp-hr-submit" onclick="if(document.getElementById('hrEmail').value==='hr@v4company.com' && document.getElementById('hrPassword').value==='V4Hr@2024!'){ sessionStorage.setItem('hr_authed', '1'); window.location.href='hr-dashboard.html'; return false; }">Login to Dashboard</button>
+                <p class="cp-hr-note">⚠️ Unauthorized access attempts are logged.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         JOB DETAIL MODAL
+    ══════════════════════════════════════════ -->
+    <div class="cp-job-modal" id="jobModal" role="dialog" aria-modal="true">
+        <div class="cp-job-modal-window">
+            <button class="cp-job-modal-close" id="jobModalClose">✕</button>
+            <div id="jobModalContent"></div>
+            <div class="cp-job-modal-actions">
+                <button class="cp-job-apply-btn" id="jobApplyBtn">Apply with AI Assistant ✨</button>
+                <button class="cp-job-apply-manual-btn" id="jobApplyManualBtn">Apply Manually ✏️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         APPLY MANUALLY MODAL
+    ══════════════════════════════════════════ -->
+    <div class="cp-apply-overlay" id="applyOverlay" role="dialog" aria-modal="true" aria-label="Apply Manually">
+        <div class="cp-apply-modal" id="applyModal">
+
+            <!-- Modal Header -->
+            <div class="cp-apply-header">
+                <div class="cp-apply-header-info">
+                    <div class="cp-apply-header-icon" id="applyJobIcon">💼</div>
+                    <div>
+                        <h2 class="cp-apply-title">Apply for Position</h2>
+                        <p class="cp-apply-subtitle" id="applyJobTitle">Loading…</p>
+                    </div>
+                </div>
+                <button class="cp-apply-close" id="applyClose" aria-label="Close">✕</button>
+            </div>
+
+            <!-- Scrollable Body -->
+            <div class="cp-apply-body">
+                <form class="cp-apply-form" id="applyForm" novalidate autocomplete="off">
+
+                    <!-- ① Resume Upload (FIRST) -->
+                    <div class="cp-af-section">
+                        <div class="cp-af-section-label">
+                            <span class="cp-af-section-num">01</span>
+                            <span>Upload Your Resume</span>
+                            <span class="cp-af-autofill-badge" id="autofillBadge" style="display:none">✨ Auto-filled</span>
+                        </div>
+                        <div class="cp-af-upload-zone" id="afDropZone">
+                            <div class="cp-af-upload-icon">
+                                <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="#e8f4fd"/><path d="M24 32V20M24 20l-5 5M24 20l5 5" stroke="#0066B2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 34h16" stroke="#00B4D8" stroke-width="2" stroke-linecap="round"/></svg>
+                            </div>
+                            <p class="cp-af-upload-title">Drop your resume here or <label for="afResumeInput" class="cp-af-browse">click to browse</label></p>
+                            <p class="cp-af-upload-sub">PDF, DOC, or DOCX up to 5MB</p>
+                            <input type="file" id="afResumeInput" accept=".pdf,.doc,.docx" style="display:none" aria-label="Upload resume">
+                        </div>
+                        <div class="cp-af-file-preview" id="afFilePreview" style="display:none">
+                            <span class="cp-af-file-icon">📄</span>
+                            <span class="cp-af-file-name" id="afFileName"></span>
+                            <button type="button" class="cp-af-file-remove" id="afFileRemove" aria-label="Remove file">✕</button>
+                        </div>
+                        <p class="cp-af-file-err" id="afFileErr"></p>
+                    </div>
+
+                    <!-- ② Personal Info -->
+                    <div class="cp-af-section">
+                        <div class="cp-af-section-label">
+                            <span class="cp-af-section-num">02</span>
+                            <span>Personal Information</span>
+                        </div>
+                        <div class="cp-af-row">
+                            <div class="cp-af-group">
+                                <label class="cp-af-label" for="afFirstName">First Name <span class="cp-af-required">*</span></label>
+                                <input type="text" id="afFirstName" class="cp-af-input" placeholder="John" autocomplete="given-name">
+                                <span class="cp-af-err" id="afFirstNameErr"></span>
+                            </div>
+                            <div class="cp-af-group">
+                                <label class="cp-af-label" for="afLastName">Last Name <span class="cp-af-required">*</span></label>
+                                <input type="text" id="afLastName" class="cp-af-input" placeholder="Doe" autocomplete="family-name">
+                                <span class="cp-af-err" id="afLastNameErr"></span>
+                            </div>
+                        </div>
+                        <div class="cp-af-group">
+                            <label class="cp-af-label" for="afEmail">Email Address <span class="cp-af-required">*</span></label>
+                            <input type="email" id="afEmail" class="cp-af-input" placeholder="john@example.com" autocomplete="email">
+                            <span class="cp-af-err" id="afEmailErr"></span>
+                        </div>
+                        <div class="cp-af-group">
+                            <label class="cp-af-label" for="afPhone">Phone Number</label>
+                            <div class="cp-af-phone-wrap">
+                                <select class="cp-af-country-sel" id="afCountryCode" aria-label="Country code">
+                                    <option value="+91">🇮🇳 +91</option>
+                                    <option value="+1">🇺🇸 +1</option>
+                                    <option value="+44">🇬🇧 +44</option>
+                                    <option value="+61">🇦🇺 +61</option>
+                                    <option value="+49">🇩🇪 +49</option>
+                                    <option value="+33">🇫🇷 +33</option>
+                                    <option value="+81">🇯🇵 +81</option>
+                                    <option value="+86">🇨🇳 +86</option>
+                                    <option value="+971">🇦🇪 +971</option>
+                                    <option value="+65">🇸🇬 +65</option>
+                                    <option value="+60">🇲🇾 +60</option>
+                                    <option value="+27">🇿🇦 +27</option>
+                                    <option value="+55">🇧🇷 +55</option>
+                                    <option value="+52">🇲🇽 +52</option>
+                                    <option value="+7">🇷🇺 +7</option>
+                                </select>
+                                <input type="tel" id="afPhone" class="cp-af-input cp-af-phone-input" placeholder="(555) 000-0000" autocomplete="tel">
+                            </div>
+                            <span class="cp-af-err" id="afPhoneErr"></span>
+                        </div>
+                    </div>
+
+                    <!-- ③ Application Details -->
+                    <div class="cp-af-section">
+                        <div class="cp-af-section-label">
+                            <span class="cp-af-section-num">03</span>
+                            <span>Application Details</span>
+                        </div>
+                        <div class="cp-af-group">
+                            <label class="cp-af-label" for="afPosition">Position of Interest <span class="cp-af-required">*</span></label>
+                            <div class="cp-af-select-wrap">
+                                <select id="afPosition" class="cp-af-input cp-af-select" aria-label="Select position">
+                                    <option value="">— Select a role —</option>
+                                </select>
+                                <span class="cp-af-select-arrow">▾</span>
+                            </div>
+                            <span class="cp-af-err" id="afPositionErr"></span>
+                        </div>
+                        <div class="cp-af-group">
+                            <label class="cp-af-label" for="afExperience">Years of Experience <span class="cp-af-required">*</span></label>
+                            <div class="cp-af-select-wrap">
+                                <select id="afExperience" class="cp-af-input cp-af-select">
+                                    <option value="">— Select experience —</option>
+                                    <option value="0-1">0–1 years (Fresher)</option>
+                                    <option value="1-3">1–3 years</option>
+                                    <option value="3-5">3–5 years</option>
+                                    <option value="5-8">5–8 years</option>
+                                    <option value="8-12">8–12 years</option>
+                                    <option value="12+">12+ years (Senior)</option>
+                                </select>
+                                <span class="cp-af-select-arrow">▾</span>
+                            </div>
+                            <span class="cp-af-err" id="afExperienceErr"></span>
+                        </div>
+                        <div class="cp-af-group">
+                            <label class="cp-af-label" for="afLinkedin">LinkedIn Profile <span class="cp-af-optional">(optional)</span></label>
+                            <input type="url" id="afLinkedin" class="cp-af-input" placeholder="https://linkedin.com/in/yourname">
+                            <span class="cp-af-err" id="afLinkedinErr"></span>
+                        </div>
+                        <div class="cp-af-group">
+                            <label class="cp-af-label" for="afPortfolio">Portfolio / GitHub <span class="cp-af-optional">(optional)</span></label>
+                            <input type="url" id="afPortfolio" class="cp-af-input" placeholder="https://github.com/yourname">
+                            <span class="cp-af-err" id="afPortfolioErr"></span>
+                        </div>
+                    </div>
+
+                    <!-- ④ About Yourself -->
+                    <div class="cp-af-section">
+                        <div class="cp-af-section-label">
+                            <span class="cp-af-section-num">04</span>
+                            <span>Tell Us About Yourself</span>
+                        </div>
+                        <div class="cp-af-group">
+                            <label class="cp-af-label" for="afAbout">Tell us about yourself <span class="cp-af-required">*</span></label>
+                            <textarea id="afAbout" class="cp-af-input cp-af-textarea" rows="5" placeholder="Share what excites you about this opportunity…"></textarea>
+                            <div class="cp-af-word-count">
+                                <span id="afWordCount">0</span> / 350 words
+                            </div>
+                            <span class="cp-af-err" id="afAboutErr"></span>
+                        </div>
+                    </div>
+
+                    <!-- ⑤ Consent -->
+                    <div class="cp-af-section">
+                        <label class="cp-af-checkbox-label">
+                            <input type="checkbox" id="afConsent" class="cp-af-checkbox">
+                            <span>I agree that the information provided is accurate and I consent to V4's <a href="#" class="cp-af-link">Privacy Policy</a>.</span>
+                        </label>
+                        <span class="cp-af-err" id="afConsentErr"></span>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="cp-af-submit" id="afSubmit">
+                        <span id="afSubmitText">Submit Application 🚀</span>
+                        <span class="cp-af-submit-loader" id="afLoader" style="display:none"></span>
+                    </button>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Apply Success Toast -->
+    <div class="cp-apply-toast" id="applyToast" style="display:none">
+        <span class="cp-toast-icon">🎉</span>
+        <div>
+            <strong>Application Submitted!</strong>
+            <p>We'll be in touch within 2–3 business days.</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/career.js?v=10"></script>
+</body>
+</html>

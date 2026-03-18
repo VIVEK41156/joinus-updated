@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Us - V4</title>
+    
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css?v=2">
+    
+    <style>
+        /* A bit of global reset just for this isolated demo view */
+        body { margin: 0; padding: 0; overflow-x: hidden; background-color: #121212; }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <!-- Unique class prefix "v4-join-us" protects us from WordPress global conflicts -->
+    <section class="v4-join-us-hero" id="v4-hero">
+        <div class="v4-join-us-overlay"></div>
+        <div class="v4-join-us-container">
+            <div class="v4-join-us-content">
+                <h1 class="v4-join-us-title">Join Us</h1>
+                <p class="v4-join-us-desc">
+                    Join our in-house team where your growth is our priority. We believe in nurturing talent and providing real opportunities for career advancement.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Join Us Section -->
+    <section class="v4-join-us-why">
+        <div class="v4-join-us-container v4-join-us-text-center">
+            
+            <div class="v4-join-us-pill v4-animate-up">
+                Why Join Us
+            </div>
+            
+            <h2 class="v4-join-us-heading v4-animate-up">
+                More Than Just a Job
+            </h2>
+            
+            <p class="v4-join-us-subtext v4-animate-up">
+                We're committed to creating an environment where you can do your best work and build a career you're proud of.
+            </p>
+            
+        </div>
+    </section>
+
+    <!-- Embedded Career Portal -->
+    <section class="v4-join-us-portal" style="padding: 0; background: var(--cp-bg, #f0f4fb);">
+        <div style="width: 100%; height: 100vh; overflow: hidden;">
+            <iframe src="career.html" width="100%" height="100%" style="border:none;"></iframe>
+        </div>
+    </section>
+
+    <!-- GSAP for performance-focused animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>

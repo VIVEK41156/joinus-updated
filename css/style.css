@@ -1,0 +1,261 @@
+/* ==========================================================
+   V4 JOIN US PAGE STYLES
+   Prefix: v4-join-us | No global conflicts with WordPress
+   ========================================================== */
+
+/* ─── 1. SCOPED RESET ─────────────────────────────────────── */
+.v4-join-us-hero,
+.v4-join-us-why,
+.v4-join-us-cta {
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
+}
+
+.v4-join-us-hero *,
+.v4-join-us-hero *::before,
+.v4-join-us-hero *::after,
+.v4-join-us-why *,
+.v4-join-us-why *::before,
+.v4-join-us-why *::after,
+.v4-join-us-cta *,
+.v4-join-us-cta *::before,
+.v4-join-us-cta *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ─── 2. HERO - WRAPPER ───────────────────────────────────── */
+.v4-join-us-hero {
+    position: relative;
+    width: 100%;              /* Use 100%, not 100vw, to avoid horizontal overflow */
+    overflow: hidden;
+    padding: 100px 0;         /* Desktop: tall enough to see full image */
+    display: flex;
+    align-items: center;
+    background-color: #3b76c8;
+    background-image: url('../assets/Desktop.png');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+/* ─── 3. HERO - OVERLAY ───────────────────────────────────── */
+.v4-join-us-overlay {
+    position: absolute;
+    inset: 0;                 /* shorthand for top/left/right/bottom: 0 */
+    background: rgba(43, 98, 180, 0.45);
+    z-index: 1;
+}
+
+/* ─── 4. SHARED CONTAINER ─────────────────────────────────── */
+.v4-join-us-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5%, 80px); /* Fluid horizontal padding */
+}
+
+/* ─── 5. HERO - CONTENT BLOCK ─────────────────────────────── */
+.v4-join-us-content {
+    width: 100%;
+    max-width: 420px; /* Matches figma line-break on desktop */
+}
+
+/* ─── 6. HERO - TYPOGRAPHY ────────────────────────────────── */
+.v4-join-us-title {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #ffffff;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+    word-break: break-word;   /* Prevent overflow on narrow screens */
+}
+
+.v4-join-us-desc {
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.95);
+    word-break: break-word;
+}
+
+/* ─── 7. WHY JOIN US - SECTION ────────────────────────────── */
+.v4-join-us-why {
+    background-color: #ffffff;
+    width: 100%;
+    overflow: hidden;
+    padding: 60px 0;
+}
+
+/* ─── 8. UTILITY: TEXT CENTER BLOCK ──────────────────────── */
+.v4-join-us-text-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ─── 9. WHY - PILL ───────────────────────────────────────── */
+.v4-join-us-pill {
+    display: inline-block;
+    background-color: #f0f0f0;
+    color: #ff6b00;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 6px 20px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+    white-space: nowrap;      /* Never wrap the pill label text */
+}
+
+/* ─── 10. WHY - HEADING ───────────────────────────────────── */
+.v4-join-us-heading {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    color: #111111;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+    word-break: break-word;
+}
+
+/* ─── 11. WHY - SUBTEXT ───────────────────────────────────── */
+.v4-join-us-subtext {
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    font-weight: 400;
+    color: #444444;
+    line-height: 1.65;
+    max-width: 620px;         /* Desktop: force same line-wrapping as figma */
+    width: 100%;
+}
+
+/* ─── 12. GSAP - Controlled via JS (gsap.set) ────────────── */
+.v4-animate-up { display: block; }
+
+/* ─── 13. CTA SECTION ─────────────────────────────────────── */
+.v4-join-us-cta {
+    background: linear-gradient(135deg, #10377A 0%, #0066B2 50%, #0086BC 100%);
+    padding: 80px 0;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.v4-join-us-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(0,180,216,0.25) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+/* ─── 14. CTA BUTTON ──────────────────────────────────────── */
+.v4-cta-btn {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 16px 40px;
+    background: #FF6000;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 50px;
+    letter-spacing: 0.01em;
+    box-shadow: 0 8px 28px rgba(255,96,0,0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.v4-cta-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0) 70%);
+    transform: translateX(-100%);
+    transition: transform 0.55s ease;
+}
+
+.v4-cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(255,96,0,0.55);
+    background: #ff7520;
+}
+
+.v4-cta-btn:hover::after {
+    transform: translateX(100%);
+}
+
+/* ─── 15. TABLET (max 1024px) ─────────────────────────────── */
+@media screen and (max-width: 1024px) {
+    .v4-join-us-hero {
+        padding: 80px 0;
+    }
+
+    .v4-join-us-content {
+        max-width: 50%;       /* Keep text on left half on medium screens */
+    }
+}
+
+/* ─── 16. MOBILE (max 768px) ──────────────────────────────── */
+@media screen and (max-width: 768px) {
+    .v4-join-us-hero {
+        padding: 48px 0;
+        background-image: url('../assets/Mobile.png');
+        background-position: center center;
+    }
+
+    .v4-join-us-content {
+        max-width: 100%;      /* Full width on mobile */
+    }
+
+    .v4-join-us-title {
+        font-size: clamp(1.8rem, 8vw, 2.4rem);
+        margin-bottom: 12px;
+    }
+
+    .v4-join-us-desc {
+        font-size: clamp(0.875rem, 4vw, 1rem);
+    }
+
+    .v4-join-us-why {
+        padding: 40px 0;
+    }
+
+    .v4-join-us-heading {
+        font-size: clamp(1.5rem, 7vw, 2rem);
+        margin-bottom: 12px;
+    }
+
+    .v4-join-us-subtext {
+        max-width: 100%;      /* Full width on mobile */
+        font-size: clamp(0.875rem, 4vw, 1rem);
+    }
+
+    .v4-join-us-cta { padding: 56px 0; }
+    .v4-cta-btn { padding: 14px 32px; font-size: 0.95rem; }
+}
+
+/* ─── 17. SMALL MOBILE (max 380px) ───────────────────────── */
+@media screen and (max-width: 380px) {
+    .v4-join-us-hero {
+        padding: 36px 0;
+    }
+
+    .v4-join-us-title {
+        font-size: 1.7rem;
+    }
+
+    .v4-join-us-why {
+        padding: 30px 0;
+    }
+
+    .v4-join-us-heading {
+        font-size: 1.4rem;
+    }
+}
